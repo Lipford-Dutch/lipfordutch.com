@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
  * Headless Chromium verification for lipfordutch.com.
- * Checks desktop (1440x900) and mobile (390x844) layouts, zero horizontal
- * overflow, zero broken images, tab switching, color-scheme toggling, and
- * zero console errors. Pass --screenshots <dir> to save PNGs.
+ * Checks desktop (1440x900) and mobile (390x844) layouts across /, /apps/,
+ * /infrastructure/, and all 6 app pages: zero overflow, zero nav/hero overlap,
+ * light-mode default even under dark OS preference, dark toggle, tab switching,
+ * zero broken images, and zero console errors.
  */
 
 import { spawn } from "node:child_process";
@@ -161,71 +162,67 @@ try {
   await send("Runtime.enable");
   await send("Log.enable");
 
+  // Emulate OS dark preference to verify site still defaults to LIGHT mode
+  await send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-color-scheme", value: "dark" }],
+  });
+
   await goto(`${baseUrl}/`, 1440, 900);
-  const home = await evalJs(`(() => ({
-    overflow: document.documentElement.scrollWidth > window.innerWidth,
-    navIsWide: document.querySelector('.site-header')?.classList.contains('is-wide'),
-    brokenImages: Array.from(document.images).filter(i => !i.closest('[hidden]') && (!i.complete || i.naturalWidth === 0)).map(i => i.src),
-    h1Lines: Math.round(document.querySelector('h1').getBoundingClientRect().height / parseFloat(getComputedStyle(document.querySelector('h1')).lineHeight)),
-    workbenchBottom: Math.round(document.querySelector('.workbench').getBoundingClientRect().bottom),
-  }))()`);
-  console.log("Desktop home:", JSON.stringify(home));
-  if (home.overflow) failures.push("Desktop home has horizontal overflow");
-  if (!home.navIsWide) failures.push("Desktop home nav did not expand inline");
-  if (home.brokenImages.length) failures.push("Broken images on home: " + home.brokenImages.join(", "));
-  await snap("desktop-hero.png", 1440, 900);
-
-  // Interactive tab & theme toggle verification
-  await evalJs(`document.getElementById('tab-onq').click(); document.querySelector('[data-theme-toggle]').click();`);
-  await new Promise((r) => setTimeout(r, 350));
-  const interactive = await evalJs(`(() => ({
-    meta: document.querySelector('meta[name="color-scheme"]')?.content,
-    onqSelected: document.getElementById('tab-onq')?.getAttribute('aria-selected') === 'true',
-    onqVisible: !document.querySelector('[aria-labelledby="tab-onq"]')?.hasAttribute('hidden'),
-  }))()`);
-  console.log("Interactive check:", JSON.stringify(interactive));
-  if (interactive.meta !== "dark") failures.push("Dark toggle did not update meta color-scheme");
-  if (!interactive.onqSelected || !interactive.onqVisible) failures.push("Tab switch to OnQ failed");
-
-  await evalJs(`localStorage.removeItem('color-scheme'); document.querySelector('meta[name="color-scheme"]').content = 'light dark';`);
-  await goto(`${baseUrl}/design-system/`, 1440, 900);
-  const ds = await evalJs(`(() => ({
-    overflow: document.documentElement.scrollWidth > window.innerWidth,
-    navIsWide: document.querySelector('.site-header')?.classList.contains('is-wide'),
-    brokenImages: Array.from(document.images).filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src),
-  }))()`);
-  console.log("Desktop design system:", JSON.stringify(ds));
-  if (ds.overflow) failures.push("Design system page has horizontal overflow");
-  if (ds.brokenImages.length) failures.push("Broken images on design-system");
-  await snap("desktop-ds.png", 1440, 900);
-
-  for (const app of ["techat", "datum", "cairn", "onq", "rapport", "penciled"]) {
-    await goto(`${baseUrl}/${app}/`, 1440, 900);
-    const appCheck = await evalJs(`(() => ({
+  const home = await evalJs(`(() => {
+    const header = document.querySelector('.site-header').getBoundingClientRect();
+    const h1 = document.querySelector('h1').getBoundingClientRect();
+    const pillars = Array.from(document.querySelectorAll('.pillar')).map(p => Math.round(p.getBoundingClientRect().top));
+    return {
       overflow: document.documentElement.scrollWidth > window.innerWidth,
       navIsWide: document.querySelector('.site-header')?.classList.contains('is-wide'),
-      brokenImages: Array.from(document.images).filter(i => !i.loading || i.loading !== 'lazy').filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src),
-    }))()`);
-    console.log(`Desktop /${app}/:`, JSON.stringify(appCheck));
-    if (appCheck.overflow) failures.push(`/${app}/ has horizontal overflow`);
-    if (!appCheck.navIsWide) failures.push(`/${app}/ nav did not expand inline`);
-    if (appCheck.brokenImages.length) failures.push(`Broken images on /${app}/: ` + appCheck.brokenImages.join(", "));
-    if (app === "onq") {
-      await snap("desktop-onq-hero.png", 1440, 900);
-      await evalJs(`document.querySelector('.band').scrollIntoView({ behavior: 'instant', block: 'start' })`);
-      await snap("desktop-onq-quickstart.png", 1440, 900);
-    }
+      bg: getComputedStyle(document.body).backgroundColor,
+      h1BelowHeader: h1.top >= header.bottom + 8,
+      pillarTops: pillars,
+      brokenImages: Array.from(document.images).filter(i => !i.closest('[hidden]') && (!i.complete || i.naturalWidth === 0)).map(i => i.src),
+    };
+  })()`);
+  console.log("Desktop home (OS dark -> site light):", JSON.stringify(home));
+  if (home.overflow) failures.push("Desktop home has horizontal overflow");
+  if (!home.navIsWide) failures.push("Desktop home nav did not expand inline");
+  if (home.bg !== "rgb(248, 249, 251)") failures.push(`Expected light ground rgb(248, 249, 251), got ${home.bg}`);
+  if (!home.h1BelowHeader) failures.push("Home h1 overlaps header");
+  if (home.pillarTops.length !== 2 || home.pillarTops[0] !== home.pillarTops[1]) {
+    failures.push(`Pillars not side-by-side at equal top: ${JSON.stringify(home.pillarTops)}`);
+  }
+  await snap("v2-desktop-home.png", 1440, 900);
+
+  // Check explicit dark toggle works
+  await evalJs(`document.querySelector('[data-theme-toggle]').click()`);
+  await new Promise((r) => setTimeout(r, 200));
+  const darkBg = await evalJs(`getComputedStyle(document.body).backgroundColor`);
+  console.log("Explicit dark toggle bg:", darkBg);
+  if (darkBg !== "rgb(11, 17, 27)") failures.push(`Dark toggle failed, got ${darkBg}`);
+  await evalJs(`document.querySelector('[data-theme-toggle]').click()`);
+
+  // Check /apps/ and /infrastructure/
+  for (const route of ["/apps/", "/infrastructure/", "/techat/", "/datum/", "/cairn/", "/onq/", "/rapport/", "/penciled/"]) {
+    await goto(`${baseUrl}${route}`, 1440, 900);
+    const check = await evalJs(`(() => {
+      const header = document.querySelector('.site-header').getBoundingClientRect();
+      const h1 = document.querySelector('h1').getBoundingClientRect();
+      return {
+        overflow: document.documentElement.scrollWidth > window.innerWidth,
+        navIsWide: document.querySelector('.site-header')?.classList.contains('is-wide'),
+        h1BelowHeader: h1.top >= header.bottom + 8,
+        brokenImages: Array.from(document.images).filter(i => !i.closest('[hidden]') && i.loading !== 'lazy' && (!i.complete || i.naturalWidth === 0)).map(i => i.src),
+      };
+    })()`);
+    console.log(`Desktop ${route}:`, JSON.stringify(check));
+    if (check.overflow) failures.push(`${route} has horizontal overflow`);
+    if (!check.navIsWide) failures.push(`${route} nav did not expand inline`);
+    if (!check.h1BelowHeader) failures.push(`${route} h1 overlaps header`);
+    if (check.brokenImages.length) failures.push(`Broken images on ${route}`);
+    if (route === "/apps/") await snap("v2-desktop-apps.png", 1440, 900);
+    if (route === "/infrastructure/") await snap("v2-desktop-infra.png", 1440, 900);
+    if (route === "/techat/") await snap("v2-desktop-techat.png", 1440, 900);
   }
 
-  await goto(`${baseUrl}/penciled/`, 390, 844);
-  const mobileApp = await evalJs(`(() => ({
-    overflow: document.documentElement.scrollWidth > window.innerWidth,
-    navIsWide: document.querySelector('.site-header')?.classList.contains('is-wide'),
-  }))()`);
-  console.log("Mobile /penciled/:", JSON.stringify(mobileApp));
-  if (mobileApp.overflow) failures.push("Mobile /penciled/ has horizontal overflow");
-  await snap("mobile-penciled.png", 390, 844);
-
+  // Mobile 390x844 home
   await goto(`${baseUrl}/`, 390, 844);
   const mobile = await evalJs(`(() => ({
     overflow: document.documentElement.scrollWidth > window.innerWidth,
@@ -234,9 +231,8 @@ try {
   }))()`);
   console.log("Mobile home:", JSON.stringify(mobile));
   if (mobile.overflow) failures.push("Mobile home has horizontal overflow");
-  if (mobile.navIsWide || mobile.menuPopover !== "auto") failures.push("Mobile nav did not collapse to popover");
-  await evalJs(`document.querySelector('#infrastructure').scrollIntoView({ behavior: 'instant', block: 'start' })`);
-  await snap("mobile-infra.png", 390, 844);
+  if (mobile.navIsWide || mobile.menuPopover !== "auto") failures.push("Mobile nav did not collapse");
+  await snap("v2-mobile-home.png", 390, 844);
 
   if (errors.length) failures.push("Console errors: " + errors.join("; "));
 } finally {

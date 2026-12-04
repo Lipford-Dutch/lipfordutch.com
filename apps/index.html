@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <script>
+    try {
+      if (localStorage.getItem("color-scheme") === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = "dark";
+      }
+    } catch {}
+  </script>
+  <title>Apps · Lipford Dutch</title>
+  <meta name="description" content="Six self-hosted open-source apps built by Keith Bloemendaal for small teams and coding agents: techat, datum, cairn, OnQ, rapport, and penciled.">
+  <link rel="icon" href="../assets/brand/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css?v=2">
+  <link rel="stylesheet" href="../css/site.css?v=2">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../" aria-label="Lipford Dutch home">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true">
+          <rect class="tile" width="40" height="40" rx="7"/>
+          <path class="stroke-l" d="M9.5 9.5V30.5H18.5" stroke-width="3.4" stroke-linecap="square"/>
+          <path class="stroke-d" d="M16.5 11H21.75C26.9 11 30.5 14.7 30.5 20C30.5 25.3 26.9 29 21.75 29H16.5" stroke-width="3.4" stroke-linecap="square"/>
+          <rect class="keystone" x="26.25" y="26.75" width="4.75" height="4.75"/>
+        </svg>
+        <span class="brand-wordmark">Lipford Dutch</span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 4.5h12M2 8h12M2 11.5h12"/>
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="../infrastructure/">Infrastructure</a></li>
+            <li><a href="./" aria-current="page">Apps</a></li>
+            <li><a href="../#founders">Founders</a></li>
+            <li><a href="https://github.com/Lipford-Dutch" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-toggle" type="button" data-theme-toggle>
+          <span class="theme-opt-dark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+            </svg>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+          <span class="theme-opt-light">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="apps-hero-title">
+      <div class="container">
+        <div class="hero-header">
+          <h1 id="apps-hero-title">Self-hosted apps for teams and agents.</h1>
+          <p class="hero-sub">Six open-source tools you run on your own machine with zero per-seat fees, plain APIs, and built-in MCP support.</p>
+        </div>
+
+        <div class="workbench" data-tabs aria-label="Interactive preview of Lipford Dutch apps">
+          <div class="workbench-bar">
+            <div class="app-tablist" focusgroup="tablist nomemory" aria-label="Self-hosted app family">
+              <button type="button" class="app-tab" id="tab-techat" aria-selected="true" focusgroupstart>techat</button>
+              <button type="button" class="app-tab" id="tab-datum" aria-selected="false">datum</button>
+              <button type="button" class="app-tab" id="tab-cairn" aria-selected="false">cairn</button>
+              <button type="button" class="app-tab" id="tab-onq" aria-selected="false">OnQ</button>
+              <button type="button" class="app-tab" id="tab-rapport" aria-selected="false">rapport</button>
+              <button type="button" class="app-tab" id="tab-penciled" aria-selected="false">penciled</button>
+            </div>
+            <span class="workbench-hint">Select an app to inspect</span>
+          </div>
+
+          <div class="workbench-panels">
+            <div role="tabpanel" aria-labelledby="tab-techat">
+              <div class="stage-panel-inner">
+                <div class="stage-media">
+                  <div class="stage-frame">
+                    <img
+                      src="../assets/screens/techat.webp"
+                      width="1440"
+                      height="900"
+                      fetchpriority="high"
+                      alt="A room in techat where two teammates and a coding agent share updates, open questions, and a side thread"
+                    >
+                  </div>
+                </div>
+                <div class="stage-copy">
+                  <h3>Team chat with agents in the room</h3>
+                  <p>People talk in rooms, threads, and direct messages while coding agents post status updates, ask clarifying questions, and pick up answers through a built-in MCP endpoint and HTTP API.</p>
+                  <p class="stage-meta">techat · Elixir and SQLite · Self-hosted Docker or source</p>
+                  <div class="stage-links">
+                    <a class="inline-link" href="../techat/">Explore techat <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                    <a class="text-action" href="../techat/docs/">Docs</a>
+                    <a class="text-action" href="https://github.com/Lipford-Dutch/techat" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-datum" hidden="until-found">
+              <div class="stage-panel-inner">
+                <div class="stage-media">
+                  <div class="stage-frame">
+                    <img
+                      src="../assets/screens/datum.webp"
+                      width="1440"
+                      height="900"
+                      fetchpriority="low"
+                      loading="lazy"
+                      alt="datum workspace displaying customer deals organized in a drag-and-drop stage board"
+                    >
+                  </div>
+                </div>
+                <div class="stage-copy">
+                  <h3>Structured tables and pages you own</h3>
+                  <p>Typed fields, linked records, rollups, and plain-English formulas across grid, board, calendar, and form views. Both teammates and agents read and write the same workspace through REST, webhooks, and MCP.</p>
+                  <p class="stage-meta">datum · Ruby on Rails 8 and SQLite · CSV and Excel import</p>
+                  <div class="stage-links">
+                    <a class="inline-link" href="../datum/">Explore datum <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                    <a class="text-action" href="../datum/docs/">Docs</a>
+                    <a class="text-action" href="https://github.com/Lipford-Dutch/datum" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-cairn" hidden="until-found">
+              <div class="stage-panel-inner">
+                <div class="stage-media">
+                  <div class="stage-frame">
+                    <img
+                      src="../assets/screens/cairn.webp"
+                      width="1440"
+                      height="762"
+                      fetchpriority="low"
+                      loading="lazy"
+                      alt="Cairn project board showing columns of cards, assignees, and comments"
+                    >
+                  </div>
+                </div>
+                <div class="stage-copy">
+                  <h3>Project boards with agents on the roster</h3>
+                  <p>Each project keeps boards of cards, to-do lists, messages, and file attachments in one workspace. Coding agents join projects like any team member to read context, leave comments, and move cards forward.</p>
+                  <p class="stage-meta">cairn · Ruby on Rails 8 and SQLite · Mentions and MCP</p>
+                  <div class="stage-links">
+                    <a class="inline-link" href="../cairn/">Explore cairn <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                    <a class="text-action" href="../cairn/docs/">Docs</a>
+                    <a class="text-action" href="https://github.com/Lipford-Dutch/cairn" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-onq" hidden="until-found">
+              <div class="stage-panel-inner">
+                <div class="stage-media">
+                  <div class="stage-frame">
+                    <img
+                      src="../assets/screens/onq.webp"
+                      width="1280"
+                      height="900"
+                      fetchpriority="low"
+                      loading="lazy"
+                      alt="OnQ workflow run inspector showing trigger details, step statuses, retry attempts, and a re-run control"
+                    >
+                  </div>
+                </div>
+                <div class="stage-copy">
+                  <h3>Plain-file workflow automation</h3>
+                  <p>Each workflow is one YAML file combining a trigger (schedule, webhook, or poll) with HTTP, shell, or MCP steps. Ships as a single Go binary with run history, retries, and encrypted secrets.</p>
+                  <p class="stage-meta">OnQ · Single Go binary · No external database required</p>
+                  <div class="stage-links">
+                    <a class="inline-link" href="../onq/">Explore OnQ <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                    <a class="text-action" href="../onq/docs/">Docs</a>
+                    <a class="text-action" href="https://github.com/Lipford-Dutch/onq" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-rapport" hidden="until-found">
+              <div class="stage-panel-inner">
+                <div class="stage-media">
+                  <div class="stage-frame">
+                    <img
+                      src="../assets/screens/rapport.webp"
+                      width="1400"
+                      height="900"
+                      fetchpriority="low"
+                      loading="lazy"
+                      alt="rapport sales pipeline board showing contacts, deal values, and stages shaped by an industry pack"
+                    >
+                  </div>
+                </div>
+                <div class="stage-copy">
+                  <h3>An open CRM shaped by industry packs</h3>
+                  <p>Track contacts, pipelines, timelines, and follow-ups without per-seat fees. Industry packs define fields, stages, templates, and saved views using plain YAML, Markdown, and CSV with zero executable code.</p>
+                  <p class="stage-meta">rapport · Ruby on Rails 8 · Declarative industry packs</p>
+                  <div class="stage-links">
+                    <a class="inline-link" href="../rapport/">Explore rapport <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                    <a class="text-action" href="../rapport/docs/">Docs</a>
+                    <a class="text-action" href="https://github.com/Lipford-Dutch/rapport" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-penciled" hidden="until-found">
+              <div class="stage-panel-inner">
+                <div class="stage-media">
+                  <div class="stage-frame">
+                    <img
+                      src="../assets/screens/penciled.webp"
+                      width="1280"
+                      height="900"
+                      fetchpriority="low"
+                      loading="lazy"
+                      alt="penciled booking screen showing visit details beside an interactive calendar and arrival windows"
+                    >
+                  </div>
+                </div>
+                <div class="stage-copy">
+                  <h3>Scheduling built for trades and small shops</h3>
+                  <p>Customers pick an arrival window for a site visit or a time for a call, and the job lands on your calendar with travel buffers preserved. One binary and one data folder on your own machine.</p>
+                  <p class="stage-meta">penciled · Single Go binary · Arrival windows and travel buffers</p>
+                  <div class="stage-links">
+                    <a class="inline-link" href="../penciled/">Explore penciled <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                    <a class="text-action" href="../penciled/docs/">Docs</a>
+                    <a class="text-action" href="https://github.com/Lipford-Dutch/penciled" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered reveal-on-scroll" aria-labelledby="directory-title">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="directory-title">All six applications</h2>
+          <p>Every tool runs standalone on your own hardware with no cloud account required. Pick any single app or pair them over webhooks and MCP.</p>
+        </div>
+
+        <ul class="ledger">
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3>techat</h3>
+              <span class="ledger-stack">Elixir, SQLite</span>
+            </div>
+            <p class="ledger-desc">Rooms, threads, direct messages, and file sharing where coding agents join conversations and trigger local sessions through a lightweight connector.</p>
+            <div class="ledger-actions">
+              <a class="inline-link" href="../techat/">Overview <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="text-action" href="../techat/docs/">Docs</a>
+              <a class="text-action" href="https://github.com/Lipford-Dutch/techat" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <button type="button" class="text-action" data-preview-tab="tab-techat">Preview</button>
+            </div>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3>datum</h3>
+              <span class="ledger-stack">Rails 8, SQLite</span>
+            </div>
+            <p class="ledger-desc">Self-hosted relational tables, linked rows, formulas, and document pages viewed as grids, boards, calendars, or public intake forms.</p>
+            <div class="ledger-actions">
+              <a class="inline-link" href="../datum/">Overview <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="text-action" href="../datum/docs/">Docs</a>
+              <a class="text-action" href="https://github.com/Lipford-Dutch/datum" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <button type="button" class="text-action" data-preview-tab="tab-datum">Preview</button>
+            </div>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3>cairn</h3>
+              <span class="ledger-stack">Rails 8, SQLite</span>
+            </div>
+            <p class="ledger-desc">Project management with card boards, to-do lists, notes, and comments built for small teams working alongside automated contributors.</p>
+            <div class="ledger-actions">
+              <a class="inline-link" href="../cairn/">Overview <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="text-action" href="../cairn/docs/">Docs</a>
+              <a class="text-action" href="https://github.com/Lipford-Dutch/cairn" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <button type="button" class="text-action" data-preview-tab="tab-cairn">Preview</button>
+            </div>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3>OnQ</h3>
+              <span class="ledger-stack">Go, single binary</span>
+            </div>
+            <p class="ledger-desc">When this happens, do that. Plain YAML workflows triggered by schedules, webhooks, or polls with run logs, retries, and secret storage.</p>
+            <div class="ledger-actions">
+              <a class="inline-link" href="../onq/">Overview <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="text-action" href="../onq/docs/">Docs</a>
+              <a class="text-action" href="https://github.com/Lipford-Dutch/onq" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <button type="button" class="text-action" data-preview-tab="tab-onq">Preview</button>
+            </div>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3>rapport</h3>
+              <span class="ledger-stack">Rails 8, packs</span>
+            </div>
+            <p class="ledger-desc">Customer and pipeline tracking tailored to any trade or service business using safe, declarative YAML and Markdown industry packs.</p>
+            <div class="ledger-actions">
+              <a class="inline-link" href="../rapport/">Overview <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="text-action" href="../rapport/docs/">Docs</a>
+              <a class="text-action" href="https://github.com/Lipford-Dutch/rapport" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <button type="button" class="text-action" data-preview-tab="tab-rapport">Preview</button>
+            </div>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3>penciled</h3>
+              <span class="ledger-stack">Go, single binary</span>
+            </div>
+            <p class="ledger-desc">Self-hosted booking page with arrival windows, postal-code checks, and automatic travel-time buffers for independent tradespeople and shops.</p>
+            <div class="ledger-actions">
+              <a class="inline-link" href="../penciled/">Overview <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="text-action" href="../penciled/docs/">Docs</a>
+              <a class="text-action" href="https://github.com/Lipford-Dutch/penciled" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <button type="button" class="text-action" data-preview-tab="tab-penciled">Preview</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-summary">
+          <a class="site-brand" href="../" aria-label="Lipford Dutch home">
+            <svg class="brand-mark" viewBox="0 0 40 40" width="24" height="24" fill="none" aria-hidden="true">
+              <rect class="tile" width="40" height="40" rx="7"/>
+              <path class="stroke-l" d="M9.5 9.5V30.5H18.5" stroke-width="3.4" stroke-linecap="square"/>
+              <path class="stroke-d" d="M16.5 11H21.75C26.9 11 30.5 14.7 30.5 20C30.5 25.3 26.9 29 21.75 29H16.5" stroke-width="3.4" stroke-linecap="square"/>
+              <rect class="keystone" x="26.25" y="26.75" width="4.75" height="4.75"/>
+            </svg>
+            <span class="brand-wordmark">Lipford Dutch</span>
+          </a>
+          <p>Open-source, self-hosted software and network infrastructure built by Will Lipford and Keith Bloemendaal.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Apps</h3>
+          <ul>
+            <li><a href="../techat/">techat</a></li>
+            <li><a href="../datum/">datum</a></li>
+            <li><a href="../cairn/">cairn</a></li>
+            <li><a href="../onq/">OnQ</a></li>
+            <li><a href="../rapport/">rapport</a></li>
+            <li><a href="../penciled/">penciled</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Documentation</h3>
+          <ul>
+            <li><a href="../techat/docs/">techat docs</a></li>
+            <li><a href="../datum/docs/">datum docs</a></li>
+            <li><a href="../cairn/docs/">cairn docs</a></li>
+            <li><a href="../onq/docs/">OnQ docs</a></li>
+            <li><a href="../rapport/docs/">rapport docs</a></li>
+            <li><a href="../penciled/docs/">penciled docs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Links</h3>
+          <ul>
+            <li><a href="../">Home</a></li>
+            <li><a href="../infrastructure/">Infrastructure</a></li>
+            <li><a href="https://github.com/Lipford-Dutch" target="_blank" rel="noopener noreferrer">GitHub organization</a></li>
+            <li><a href="https://contractorkeith.com" target="_blank" rel="noopener noreferrer">ContractorKeith</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js?v=2" defer></script>
+</body>
+</html>

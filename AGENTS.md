@@ -4,9 +4,11 @@ Public home page and design system for `lipfordutch.com`, built as zero-build mo
 
 ## Structure
 
-- `index.html`: Home page for Lipford Dutch (six self-hosted apps, Will Lipford's infrastructure, observability, civic, and Carolina Beach builds, and founder profiles).
-- `techat/`, `datum/`, `cairn/`, `onq/`, `rapport/`, `penciled/`: Individual app landing pages (`/techat/`, `/datum/`, `/cairn/`, `/onq/`, `/rapport/`, `/penciled/`) with `/<app>/docs/` mounted read-only from each app's MkDocs volume on `ubuntu`.
-- `design-system/index.html`: Living design system reference (`/design-system`) documenting color tokens, typography scale, brand marks, interactive controls, and modern web platform patterns.
+- `index.html`: Home page giving equal hero billing to Will Lipford's infrastructure/civic work and Keith Bloemendaal's self-hosted app suite, plus founder bios.
+- `apps/index.html`: Interactive 6-app tabbed workbench and directory linking to each app landing page and docs.
+- `infrastructure/index.html`: Will Lipford's observability path diagram, network/civic/guide projects, and Carolina Beach builds.
+- `techat/`, `datum/`, `cairn/`, `onq/`, `rapport/`, `penciled/`: Individual app landing pages (`/<app>/`) with `/<app>/docs/` mounted read-only from each app's MkDocs volume on `ubuntu` (light mode default via Nginx `sub_filter`).
+- `internal/design-system/`: Internal-only token reference kept in Git, excluded from public deployment.
 - `css/tokens.css`: Reactive `light-dark()` color tokens, strict 2-font / 3-size body scale, spacing, motion, and Forced Colors Mode overrides.
 - `css/site.css`: Layout, responsive popover navbar, accessible tablist workbench, scroll-driven effects, and print/a11y rules.
 - `js/site.js`: Progressive enhancement for navbar layout measurement, color-scheme overrides, accessible tabs, and feature-detected fallbacks.

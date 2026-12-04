@@ -229,19 +229,16 @@ a {
 }
 
 .brand-mark .tile {
-  fill: var(--ink-primary);
+  fill: var(--mark-tile);
 }
 
-.brand-mark .stroke-l {
-  stroke: var(--surface-page);
-}
-
+.brand-mark .stroke-l,
 .brand-mark .stroke-d {
-  stroke: var(--accent);
+  stroke: var(--mark-letter);
 }
 
 .brand-mark .keystone {
-  fill: var(--surface-page);
+  fill: var(--mark-keystone);
 }
 
 .brand-wordmark {
@@ -443,7 +440,7 @@ a {
   justify-content: center;
 }
 
-/* Explicit dark override */
+/* Explicit dark mode override */
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .theme-opt-dark {
   display: none;
 }
@@ -452,19 +449,6 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-
-/* System dark when not explicitly overridden to light */
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .theme-opt-dark {
-    display: none;
-  }
-
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .theme-opt-light {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
 }
 
 /* ==========================================================================
@@ -586,6 +570,151 @@ a {
 
 .hero-action {
   margin-block-start: 0.25rem;
+}
+
+/* ==========================================================================
+   Balanced Dual-Pillar Hero Showcase (Home Page — Equal Co-Founder Billing)
+   ========================================================================== */
+
+.pillars-grid {
+  position: relative;
+  z-index: 1;
+  margin-block-start: clamp(2rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+@media (min-width: 56rem) {
+  .pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pillar {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--frame-shadow);
+  overflow: clip;
+}
+
+.pillar-visual {
+  padding: 1.125rem;
+  background-color: var(--surface-subtle);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.pillar-visual--blueprint {
+  background-color: var(--surface-band);
+  border-block-end-color: var(--border-on-band);
+}
+
+.pillar-frame {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  background-color: var(--surface-raised);
+  display: grid;
+  place-items: center;
+}
+
+.pillar-visual--blueprint .pillar-frame {
+  border-color: var(--border-on-band);
+  background-color: var(--surface-band-raised);
+  padding: 1rem;
+}
+
+.pillar-frame img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.pillar-body {
+  padding: clamp(1.375rem, 2.5vw, 1.875rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  flex: 1;
+}
+
+.pillar-body h2 {
+  font-size: var(--text-heading);
+  line-height: 1.15;
+}
+
+.pillar-body > p {
+  color: var(--ink-muted);
+}
+
+.pillar-list {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0.875rem 0 0;
+  border-block-start: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 1rem;
+  font-size: var(--text-sm);
+}
+
+.pillar-list a {
+  color: var(--ink-primary);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.pillar-list a:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+.pillar-footer {
+  margin-block-start: auto;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+/* Clean page opener for /apps/ and /infrastructure/ */
+.page-opener {
+  position: relative;
+  padding-block-start: calc(var(--header-height) + clamp(2rem, 4.5vw, 3.5rem));
+  padding-block-end: clamp(2.5rem, 5vw, 3.75rem);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: top center;
+}
+
+.page-opener::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 6rem;
+  background: linear-gradient(to bottom, transparent, var(--surface-page));
+  pointer-events: none;
+}
+
+.page-opener-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+  max-inline-size: 52rem;
+}
+
+.page-opener-inner p {
+  color: var(--ink-muted);
+  max-inline-size: 58ch;
 }
 
 /* ==========================================================================

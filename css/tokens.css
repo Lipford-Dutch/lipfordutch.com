@@ -1,11 +1,11 @@
 /* ==========================================================================
    Lipford Dutch Design Tokens
    Cool architectural drafting palette with deep blueprint cobalt accent.
-   Uses modern color-scheme + light-dark() with full pre-light-dark fallbacks.
+   Light theme is the default; users may switch explicitly to dark mode.
    ========================================================================== */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* Raw light palette */
   --surface-page-light: #f8f9fb;
@@ -30,12 +30,16 @@
   --on-accent-light: #ffffff;
   --accent-on-band-light: #7aa8ff;
 
+  --mark-tile-light: #1648b5;
+  --mark-letter-light: #ffffff;
+  --mark-keystone-light: #93c5fd;
+
   --status-ok-light: #166534;
   --status-warn-light: #92400e;
   --status-danger-light: #991b1b;
 
   --grid-line-light: rgb(15 23 42 / 0.055);
-  --header-bg-scrolled-light: rgb(248 249 251 / 0.9);
+  --header-bg-scrolled-light: rgb(248 249 251 / 0.92);
   --frame-shadow-light: 0 18px 44px -22px rgb(15 23 42 / 0.22), 0 1px 2px rgb(15 23 42 / 0.06);
 
   /* Raw dark palette */
@@ -61,15 +65,19 @@
   --on-accent-dark: #08101e;
   --accent-on-band-dark: #7eaaff;
 
+  --mark-tile-dark: #2563eb;
+  --mark-letter-dark: #ffffff;
+  --mark-keystone-dark: #bfdbfe;
+
   --status-ok-dark: #5ee397;
   --status-warn-dark: #f4bd60;
   --status-danger-dark: #f8857d;
 
   --grid-line-dark: rgb(226 232 240 / 0.055);
-  --header-bg-scrolled-dark: rgb(11 17 27 / 0.9);
+  --header-bg-scrolled-dark: rgb(11 17 27 / 0.92);
   --frame-shadow-dark: 0 22px 52px -20px rgb(0 0 0 / 0.65), 0 1px 2px rgb(0 0 0 / 0.45);
 
-  /* Fallback default (light) for browsers without light-dark() */
+  /* Active tokens default to light */
   --surface-page: var(--surface-page-light);
   --surface-raised: var(--surface-raised-light);
   --surface-subtle: var(--surface-subtle-light);
@@ -92,6 +100,10 @@
   --on-accent: var(--on-accent-light);
   --accent-on-band: var(--accent-on-band-light);
 
+  --mark-tile: var(--mark-tile-light);
+  --mark-letter: var(--mark-letter-light);
+  --mark-keystone: var(--mark-keystone-light);
+
   --status-ok: var(--status-ok-light);
   --status-warn: var(--status-warn-light);
   --status-danger: var(--status-danger-light);
@@ -100,8 +112,10 @@
   --header-bg-scrolled: var(--header-bg-scrolled-light);
   --frame-shadow: var(--frame-shadow-light);
 
-  /* Pre-light-dark() system dark fallback */
-  @media (prefers-color-scheme: dark) {
+  /* Explicit dark mode switch via <meta name="color-scheme" content="dark"> */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+
     --surface-page: var(--surface-page-dark);
     --surface-raised: var(--surface-raised-dark);
     --surface-subtle: var(--surface-subtle-dark);
@@ -124,6 +138,10 @@
     --on-accent: var(--on-accent-dark);
     --accent-on-band: var(--accent-on-band-dark);
 
+    --mark-tile: var(--mark-tile-dark);
+    --mark-letter: var(--mark-letter-dark);
+    --mark-keystone: var(--mark-keystone-dark);
+
     --status-ok: var(--status-ok-dark);
     --status-warn: var(--status-warn-dark);
     --status-danger: var(--status-danger-dark);
@@ -133,7 +151,7 @@
     --frame-shadow: var(--frame-shadow-dark);
   }
 
-  /* Modern reactive light-dark() tokens driven by computed color-scheme */
+  /* Reactive light-dark() enhancement driven by computed color-scheme */
   @supports (color: light-dark(white, black)) {
     --surface-page: light-dark(var(--surface-page-light), var(--surface-page-dark));
     --surface-raised: light-dark(var(--surface-raised-light), var(--surface-raised-dark));
@@ -157,23 +175,16 @@
     --on-accent: light-dark(var(--on-accent-light), var(--on-accent-dark));
     --accent-on-band: light-dark(var(--accent-on-band-light), var(--accent-on-band-dark));
 
+    --mark-tile: light-dark(var(--mark-tile-light), var(--mark-tile-dark));
+    --mark-letter: light-dark(var(--mark-letter-light), var(--mark-letter-dark));
+    --mark-keystone: light-dark(var(--mark-keystone-light), var(--mark-keystone-dark));
+
     --status-ok: light-dark(var(--status-ok-light), var(--status-ok-dark));
     --status-warn: light-dark(var(--status-warn-light), var(--status-warn-dark));
     --status-danger: light-dark(var(--status-danger-light), var(--status-danger-dark));
 
     --grid-line: light-dark(var(--grid-line-light), var(--grid-line-dark));
     --header-bg-scrolled: light-dark(var(--header-bg-scrolled-light), var(--header-bg-scrolled-dark));
-  }
-
-  /* Reflect <meta name="color-scheme"> override back onto :root color-scheme */
-  &:has(> head > meta[name="color-scheme"][content="dark"]) {
-    color-scheme: dark;
-    --frame-shadow: var(--frame-shadow-dark);
-  }
-
-  &:has(> head > meta[name="color-scheme"][content="light"]) {
-    color-scheme: light;
-    --frame-shadow: var(--frame-shadow-light);
   }
 
   /* Native browser UI theming */
@@ -186,7 +197,7 @@
 
   /* Strict 3-size body scale + exempt hero display & brand wordmark
      Every clamp() stays within 2.5x ratio for WCAG 1.4.4 Resize Text. */
-  --text-display: clamp(2.375rem, 5.1vw, 4.375rem);
+  --text-display: clamp(2.375rem, 5vw, 4.25rem);
   --text-brand: 1.125rem;
   --text-heading: clamp(1.625rem, 2.6vw, 2.25rem);
   --text-body: 1rem;

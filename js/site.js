@@ -82,93 +82,45 @@
     });
   }
 
-  // 3. Color-scheme management (Modern Web Guidance: dark-mode-toggle)
+  // 3. Light-first color-scheme toggle (light default, explicit dark option)
   const metaScheme = document.querySelector('meta[name="color-scheme"]');
-  const systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
   const getStoredScheme = () => {
     try {
-      const value = localStorage.getItem("color-scheme");
-      return value === "light" || value === "dark" ? value : null;
+      return localStorage.getItem("color-scheme") === "dark" ? "dark" : "light";
     } catch {
-      return null;
+      return "light";
     }
-  };
-
-  const getRenderedScheme = () => {
-    const stored = getStoredScheme();
-    if (stored) return stored;
-    return systemDarkQuery.matches ? "dark" : "light";
   };
 
   const applyScheme = (scheme) => {
     if (!metaScheme) return;
-    metaScheme.content = scheme === "light" || scheme === "dark" ? scheme : "light dark";
-    syncThreeStateControl();
+    metaScheme.content = scheme === "dark" ? "dark" : "light";
   };
 
   const setStoredScheme = (scheme) => {
+    const next = scheme === "dark" ? "dark" : "light";
     try {
-      if (scheme === "light" || scheme === "dark") {
-        localStorage.setItem("color-scheme", scheme);
-      } else {
-        localStorage.removeItem("color-scheme");
-      }
+      localStorage.setItem("color-scheme", next);
     } catch {
       // Still apply in-memory even if storage is blocked
     }
-    applyScheme(scheme);
+    applyScheme(next);
   };
 
-  // Two-state header toggle: selects opposite of rendered scheme; removes override if it matches OS
   const headerToggle = document.querySelector("[data-theme-toggle]");
   if (headerToggle) {
     headerToggle.addEventListener("click", () => {
-      const rendered = getRenderedScheme();
-      const target = rendered === "dark" ? "light" : "dark";
-      const systemPref = systemDarkQuery.matches ? "dark" : "light";
-      if (target === systemPref) {
-        setStoredScheme(null);
-      } else {
-        setStoredScheme(target);
-      }
+      const current = metaScheme?.content === "dark" ? "dark" : "light";
+      setStoredScheme(current === "dark" ? "light" : "dark");
     });
   }
-
-  // Three-state settings control on /design-system
-  const threeStateInputs = Array.from(document.querySelectorAll('input[name="ds-theme"]'));
-  const systemLabelHint = document.querySelector("[data-system-scheme-label]");
-
-  function syncThreeStateControl() {
-    if (systemLabelHint) {
-      systemLabelHint.textContent = systemDarkQuery.matches ? "System (dark)" : "System (light)";
-    }
-    if (!threeStateInputs.length) return;
-    const stored = getStoredScheme() ?? "system";
-    for (const input of threeStateInputs) {
-      input.checked = input.value === stored;
-    }
-  }
-
-  for (const input of threeStateInputs) {
-    input.addEventListener("change", () => {
-      if (!input.checked) return;
-      setStoredScheme(input.value === "system" ? null : input.value);
-    });
-  }
-
-  systemDarkQuery.addEventListener("change", () => {
-    // Never remove a stored override on system change; only refresh the settings label
-    syncThreeStateControl();
-  });
 
   window.addEventListener("storage", (event) => {
     if (event.key === "color-scheme" || event.key === null) {
       applyScheme(getStoredScheme());
     }
   });
-
-  syncThreeStateControl();
 
   // 4. Accessible App Workbench Tabs (Modern Web Guidance: tabs)
   const tablists = document.querySelectorAll("[data-tabs]");

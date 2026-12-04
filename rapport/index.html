@@ -3,21 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <script>
     try {
-      document.querySelector('meta[name="color-scheme"]').content =
-        localStorage.getItem("color-scheme") ?? "light dark";
+      if (localStorage.getItem("color-scheme") === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = "dark";
+      }
     } catch {}
   </script>
   <title>rapport · Lipford Dutch</title>
   <meta name="description" content="Open-source self-hosted CRM for any small business, shaped by declarative YAML, Markdown, and CSV industry packs with SQLite storage.">
-  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/brand/favicon.svg?v=2" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/tokens.css?v=2">
+  <link rel="stylesheet" href="../css/site.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,9 +28,9 @@
       <a class="site-brand" href="../" aria-label="Lipford Dutch home">
         <svg class="brand-mark" viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true">
           <rect class="tile" width="40" height="40" rx="7"/>
-          <path class="stroke-l" d="M10.5 9.5V30.5H20.5" stroke-width="3.2" stroke-linecap="square"/>
-          <path class="stroke-d" d="M16.5 11.75H21.25C26.25 11.75 29.75 15 29.75 20C29.75 25 26.25 28.25 21.25 28.25H16.5" stroke-width="3.2" stroke-linecap="square"/>
-          <rect class="keystone" x="25.5" y="26.5" width="4.5" height="4.5"/>
+          <path class="stroke-l" d="M9.5 9.5V30.5H18.5" stroke-width="3.4" stroke-linecap="square"/>
+          <path class="stroke-d" d="M16.5 11H21.75C26.9 11 30.5 14.7 30.5 20C30.5 25.3 26.9 29 21.75 29H16.5" stroke-width="3.4" stroke-linecap="square"/>
+          <rect class="keystone" x="26.25" y="26.75" width="4.75" height="4.75"/>
         </svg>
         <span class="brand-wordmark">Lipford Dutch</span>
       </a>
@@ -50,10 +51,9 @@
           </button>
 
           <ul id="site-menu" class="site-menu" popover="auto">
-            <li><a href="../#apps" aria-current="page">Apps</a></li>
+            <li><a href="../infrastructure/">Infrastructure</a></li>
+            <li><a href="../apps/" aria-current="page">Apps</a></li>
             <li><a href="docs/">Docs</a></li>
-            <li><a href="../#infrastructure">Infrastructure</a></li>
-            <li><a href="../design-system/">Design system</a></li>
             <li><a href="https://github.com/Lipford-Dutch/rapport" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           </ul>
         </nav>
@@ -105,7 +105,7 @@
     <section class="section section--bordered reveal-on-scroll" aria-labelledby="capabilities-title">
       <div class="container">
         <div class="section-intro">
-          <h2 id="capabilities-title">One clean core, tailored safely to your business</h2>
+          <h2 id="capabilities-title">A plain-file CRM tailored to your trade</h2>
           <p>The core knows nothing about any specific trade. An industry pack is a folder of plain files that defines stages, fields, saved views, and follow-up templates without running code.</p>
         </div>
 
@@ -212,9 +212,9 @@ docker compose up -d --build
           <a class="site-brand" href="../" aria-label="Lipford Dutch home">
             <svg class="brand-mark" viewBox="0 0 40 40" width="24" height="24" fill="none" aria-hidden="true">
               <rect class="tile" width="40" height="40" rx="7"/>
-              <path class="stroke-l" d="M10.5 9.5V30.5H20.5" stroke-width="3.2" stroke-linecap="square"/>
-              <path class="stroke-d" d="M16.5 11.75H21.25C26.25 11.75 29.75 15 29.75 20C29.75 25 26.25 28.25 21.25 28.25H16.5" stroke-width="3.2" stroke-linecap="square"/>
-              <rect class="keystone" x="25.5" y="26.5" width="4.5" height="4.5"/>
+              <path class="stroke-l" d="M9.5 9.5V30.5H18.5" stroke-width="3.4" stroke-linecap="square"/>
+              <path class="stroke-d" d="M16.5 11H21.75C26.9 11 30.5 14.7 30.5 20C30.5 25.3 26.9 29 21.75 29H16.5" stroke-width="3.4" stroke-linecap="square"/>
+              <rect class="keystone" x="26.25" y="26.75" width="4.75" height="4.75"/>
             </svg>
             <span class="brand-wordmark">Lipford Dutch</span>
           </a>
@@ -249,7 +249,7 @@ docker compose up -d --build
           <h3>Resources</h3>
           <ul>
             <li><a href="../">Home</a></li>
-            <li><a href="../design-system/">Design system</a></li>
+            <li><a href="../infrastructure/">Infrastructure</a></li>
             <li><a href="https://github.com/Lipford-Dutch" target="_blank" rel="noopener noreferrer">GitHub organization</a></li>
             <li><a href="https://contractorkeith.com" target="_blank" rel="noopener noreferrer">ContractorKeith</a></li>
           </ul>
@@ -258,6 +258,6 @@ docker compose up -d --build
     </div>
   </footer>
 
-  <script src="../js/site.js" defer></script>
+  <script src="../js/site.js?v=2" defer></script>
 </body>
 </html>
