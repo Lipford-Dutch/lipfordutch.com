@@ -1,0 +1,27 @@
+# Lipford Dutch Website
+
+Public home page and design system for `lipfordutch.com`, built as zero-build modern HTML, CSS, and vanilla JavaScript.
+
+## Structure
+
+- `index.html`: Home page for Lipford Dutch (six self-hosted apps, Will Lipford's infrastructure, observability, civic, and Carolina Beach builds, and founder profiles).
+- `design-system/index.html`: Living design system reference (`/design-system`) documenting color tokens, typography scale, brand marks, interactive controls, and modern web platform patterns.
+- `css/tokens.css`: Reactive `light-dark()` color tokens, strict 2-font / 3-size body scale, spacing, motion, and Forced Colors Mode overrides.
+- `css/site.css`: Layout, responsive popover navbar, accessible tablist workbench, scroll-driven effects, and print/a11y rules.
+- `js/site.js`: Progressive enhancement for navbar layout measurement, color-scheme overrides, accessible tabs, and feature-detected fallbacks.
+- `assets/brand/`: Geometric LD monogram SVGs and favicon.
+- `assets/screens/`: Optimized WebP screenshots captured from the six app repositories.
+
+## Local Preview
+
+```sh
+python3 -m http.server 8080
+```
+
+Then visit `http://127.0.0.1:8080/` and `http://127.0.0.1:8080/design-system/`.
+
+## Constraints
+
+- Zero build step and zero runtime dependencies (deploys directly to Cloudflare Pages or GitHub Pages).
+- Follow `gemini-frontend-design` and Google Modern Web Guidance when modifying markup or styles.
+- Keep `AGENTS.md` short and up to date; `CLAUDE.md` only imports `@AGENTS.md`.

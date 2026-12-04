@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch {}
+  </script>
+  <title>Design system · Lipford Dutch</title>
+  <meta name="description" content="Living design system and token reference for lipfordutch.com: architectural color tokens, strict typography scale, geometric brand marks, and modern web primitives.">
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../" aria-label="Lipford Dutch home">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true">
+          <rect class="tile" width="40" height="40" rx="7"/>
+          <path class="stroke-l" d="M10.5 9.5V30.5H20.5" stroke-width="3.2" stroke-linecap="square"/>
+          <path class="stroke-d" d="M16.5 11.75H21.25C26.25 11.75 29.75 15 29.75 20C29.75 25 26.25 28.25 21.25 28.25H16.5" stroke-width="3.2" stroke-linecap="square"/>
+          <rect class="keystone" x="25.5" y="26.5" width="4.5" height="4.5"/>
+        </svg>
+        <span class="brand-wordmark">Lipford Dutch</span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 4.5h12M2 8h12M2 11.5h12"/>
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="../#apps">Apps</a></li>
+            <li><a href="../#infrastructure">Infrastructure</a></li>
+            <li><a href="../#founders">Founders</a></li>
+            <li><a href="./" aria-current="page">Design system</a></li>
+            <li><a href="https://github.com/Lipford-Dutch" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-toggle" type="button" data-theme-toggle>
+          <span class="theme-opt-dark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+            </svg>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+          <span class="theme-opt-light">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ds-opener" aria-labelledby="ds-title">
+      <div class="container">
+        <div class="ds-opener-grid">
+          <div>
+            <h1 id="ds-title">Lipford Dutch design system</h1>
+            <p>Living reference for the tokens, typography, brand mark, and zero-build web platform primitives powering lipfordutch.com. Switch color schemes below to inspect every live surface and contrast pair.</p>
+          </div>
+
+          <fieldset class="theme-segmented" aria-label="Color scheme override">
+            <legend class="sr-only">Color scheme</legend>
+            <input type="radio" id="ds-theme-system" name="ds-theme" value="system" checked>
+            <label for="ds-theme-system" data-system-scheme-label>System</label>
+            <input type="radio" id="ds-theme-light" name="ds-theme" value="light">
+            <label for="ds-theme-light">Light</label>
+            <input type="radio" id="ds-theme-dark" name="ds-theme" value="dark">
+            <label for="ds-theme-dark">Dark</label>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="brand-title">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="brand-title">Geometric mark and wordmark</h2>
+          <p>The mark pairs an interlocking L frame with a cobalt D arch on a chamfered square tile. Set the wordmark in Space Grotesk 700 with tight tracking and never add decorative punctuation after the name.</p>
+        </div>
+
+        <div class="logo-grid">
+          <div class="logo-tile logo-tile--light">
+            <div class="logo-lockup">
+              <img src="../assets/brand/ld-mark.svg" width="40" height="40" alt="Lipford Dutch dark tile mark">
+              <span class="brand-wordmark">Lipford Dutch</span>
+            </div>
+            <p>Primary lockup for light architectural grounds.</p>
+          </div>
+
+          <div class="logo-tile logo-tile--dark">
+            <div class="logo-lockup">
+              <img src="../assets/brand/ld-mark-reversed.svg" width="40" height="40" alt="Lipford Dutch reversed mark">
+              <span class="brand-wordmark">Lipford Dutch</span>
+            </div>
+            <p>Reversed lockup for deep blueprint bands and dark surfaces.</p>
+          </div>
+
+          <div class="logo-tile logo-tile--cobalt">
+            <div class="logo-lockup">
+              <img src="../assets/brand/ld-mark-cobalt.svg" width="40" height="40" alt="Lipford Dutch cobalt mark">
+              <span class="brand-wordmark">Lipford Dutch</span>
+            </div>
+            <p>Cobalt tile variant on crisp white for avatars, favicons, and social cards.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="color-title">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="color-title">Reactive color tokens</h2>
+          <p>Cool drafting whites and steel ink replace generic beige or dark-neon palettes, letting real application screenshots carry color. Every token switches automatically via CSS light-dark() with pre-light-dark media query fallbacks and Forced Colors Mode overrides.</p>
+        </div>
+
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch-chip" style="background: var(--surface-page)"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Page ground</span>
+              <span class="swatch-detail">--surface-page · #f8f9fb / #0b111b</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: var(--surface-raised)"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Raised surface</span>
+              <span class="swatch-detail">--surface-raised · #ffffff / #121b2b</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: var(--surface-subtle)"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Subtle well</span>
+              <span class="swatch-detail">--surface-subtle · #edf1f6 / #182438</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: var(--surface-band)"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Blueprint band</span>
+              <span class="swatch-detail">--surface-band · #0d1829 / #070b13</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: var(--ink-primary)"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Primary ink</span>
+              <span class="swatch-detail">--ink-primary · #0f172a / #f1f5f9</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: var(--ink-muted)"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Muted ink</span>
+              <span class="swatch-detail">--ink-muted · #475569 / #9fb0c6</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: var(--accent)"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Blueprint cobalt</span>
+              <span class="swatch-detail">--accent · #1648b5 / #6096ff</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: var(--border-subtle)"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Hairline rule</span>
+              <span class="swatch-detail">--border-subtle · #d9e0ea / #243249</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="type-title">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="type-title">Two families, three body sizes</h2>
+          <p>Space Grotesk anchors display and structural headings while Inter handles running copy and interface controls with tabular-nums enabled. Below the hero, the entire site operates on three locked body steps without eyebrow kickers or micro-text.</p>
+        </div>
+
+        <div class="specimen-list">
+          <div class="specimen-row">
+            <span class="specimen-label">Hero display · clamp(2.625rem, 6vw, 5.125rem)</span>
+            <p style="font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em;">Built for people and agents.</p>
+          </div>
+          <div class="specimen-row">
+            <span class="specimen-label">Section heading · var(--text-heading)</span>
+            <h2>Six focused tools that run on your own machine</h2>
+          </div>
+          <div class="specimen-row">
+            <span class="specimen-label">Subheading · var(--text-body), Space Grotesk 600</span>
+            <h3>Team chat with agents in the room</h3>
+          </div>
+          <div class="specimen-row">
+            <span class="specimen-label">Body prose · var(--text-body), Inter 400</span>
+            <p style="color: var(--ink-muted); max-inline-size: 62ch;">Every application in the family runs standalone with zero per-seat billing and no third-party account required. Measure stays under 65 characters per line for comfortable scanning.</p>
+          </div>
+          <div class="specimen-row">
+            <span class="specimen-label">Interface metadata · var(--text-sm), 14px</span>
+            <p style="font-size: var(--text-sm); color: var(--ink-muted);">techat · Elixir and SQLite · 1440 x 900 · 0.00ms build step</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="controls-title">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="controls-title">Controls and semantic status</h2>
+          <p>Content sections use at most one primary cobalt button paired with plain text links. Decorative badges are banned across cards and headings; semantic status indicators belong strictly inside structured data tables with explicit icons and labels.</p>
+        </div>
+
+        <div class="controls-demo" style="margin-block-end: 2.5rem;">
+          <a class="btn btn--primary" href="../">Primary action</a>
+          <a class="btn btn--secondary" href="https://github.com/Lipford-Dutch" target="_blank" rel="noopener noreferrer">Secondary action</a>
+          <a class="inline-link" href="../#apps">Inline text link <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Pattern</th>
+                <th scope="col">Platform primitive</th>
+                <th scope="col">Fallback</th>
+                <th scope="col">State</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Color scheme</td>
+                <td>meta color-scheme, :has(), and light-dark()</td>
+                <td>prefers-color-scheme custom properties</td>
+                <td><span class="status-cell status-cell--ok"><span aria-hidden="true">&#9679;</span> Active</span></td>
+              </tr>
+              <tr>
+                <td>Navigation bar</td>
+                <td>Single nav tree with popover="auto" and anchor()</td>
+                <td>Fixed top offset and conditional popover polyfill</td>
+                <td><span class="status-cell status-cell--ok"><span aria-hidden="true">&#9679;</span> Active</span></td>
+              </tr>
+              <tr>
+                <td>App workbench tabs</td>
+                <td>focusgroup="tablist nomemory" and hidden="until-found"</td>
+                <td>Roving tabindex arrow-key handler and beforematch</td>
+                <td><span class="status-cell status-cell--ok"><span aria-hidden="true">&#9679;</span> Active</span></td>
+              </tr>
+              <tr>
+                <td>Scroll elevation</td>
+                <td>CSS scroll() and view() timelines behind @supports</td>
+                <td>Passive scroll listener for header surface</td>
+                <td><span class="status-cell status-cell--warn"><span aria-hidden="true">&#9650;</span> Progressive</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-summary">
+          <a class="site-brand" href="../" aria-label="Lipford Dutch home">
+            <svg class="brand-mark" viewBox="0 0 40 40" width="24" height="24" fill="none" aria-hidden="true">
+              <rect class="tile" width="40" height="40" rx="7"/>
+              <path class="stroke-l" d="M10.5 9.5V30.5H20.5" stroke-width="3.2" stroke-linecap="square"/>
+              <path class="stroke-d" d="M16.5 11.75H21.25C26.25 11.75 29.75 15 29.75 20C29.75 25 26.25 28.25 21.25 28.25H16.5" stroke-width="3.2" stroke-linecap="square"/>
+              <rect class="keystone" x="25.5" y="26.5" width="4.5" height="4.5"/>
+            </svg>
+            <span class="brand-wordmark">Lipford Dutch</span>
+          </a>
+          <p>Zero-build architectural design system for lipfordutch.com and the Lipford Dutch software family.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Pages</h3>
+          <ul>
+            <li><a href="../">Home</a></li>
+            <li><a href="./" aria-current="page">Design system</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Source files</h3>
+          <ul>
+            <li><a href="../css/tokens.css">tokens.css</a></li>
+            <li><a href="../css/site.css">site.css</a></li>
+            <li><a href="../js/site.js">site.js</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Organization</h3>
+          <ul>
+            <li><a href="https://github.com/Lipford-Dutch" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://cbgoc-cloud.top/" target="_blank" rel="noopener noreferrer">Lab HQ</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js" defer></script>
+</body>
+</html>
