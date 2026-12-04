@@ -5,6 +5,7 @@ Public home page and design system for `lipfordutch.com`, built as zero-build mo
 ## Structure
 
 - `index.html`: Home page for Lipford Dutch (six self-hosted apps, Will Lipford's infrastructure, observability, civic, and Carolina Beach builds, and founder profiles).
+- `techat/`, `datum/`, `cairn/`, `onq/`, `rapport/`, `penciled/`: Individual app landing pages (`/techat/`, `/datum/`, `/cairn/`, `/onq/`, `/rapport/`, `/penciled/`) with `/<app>/docs/` mounted read-only from each app's MkDocs volume on `ubuntu`.
 - `design-system/index.html`: Living design system reference (`/design-system`) documenting color tokens, typography scale, brand marks, interactive controls, and modern web platform patterns.
 - `css/tokens.css`: Reactive `light-dark()` color tokens, strict 2-font / 3-size body scale, spacing, motion, and Forced Colors Mode overrides.
 - `css/site.css`: Layout, responsive popover navbar, accessible tablist workbench, scroll-driven effects, and print/a11y rules.

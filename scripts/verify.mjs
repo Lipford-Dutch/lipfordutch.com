@@ -199,6 +199,33 @@ try {
   if (ds.brokenImages.length) failures.push("Broken images on design-system");
   await snap("desktop-ds.png", 1440, 900);
 
+  for (const app of ["techat", "datum", "cairn", "onq", "rapport", "penciled"]) {
+    await goto(`${baseUrl}/${app}/`, 1440, 900);
+    const appCheck = await evalJs(`(() => ({
+      overflow: document.documentElement.scrollWidth > window.innerWidth,
+      navIsWide: document.querySelector('.site-header')?.classList.contains('is-wide'),
+      brokenImages: Array.from(document.images).filter(i => !i.loading || i.loading !== 'lazy').filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src),
+    }))()`);
+    console.log(`Desktop /${app}/:`, JSON.stringify(appCheck));
+    if (appCheck.overflow) failures.push(`/${app}/ has horizontal overflow`);
+    if (!appCheck.navIsWide) failures.push(`/${app}/ nav did not expand inline`);
+    if (appCheck.brokenImages.length) failures.push(`Broken images on /${app}/: ` + appCheck.brokenImages.join(", "));
+    if (app === "onq") {
+      await snap("desktop-onq-hero.png", 1440, 900);
+      await evalJs(`document.querySelector('.band').scrollIntoView({ behavior: 'instant', block: 'start' })`);
+      await snap("desktop-onq-quickstart.png", 1440, 900);
+    }
+  }
+
+  await goto(`${baseUrl}/penciled/`, 390, 844);
+  const mobileApp = await evalJs(`(() => ({
+    overflow: document.documentElement.scrollWidth > window.innerWidth,
+    navIsWide: document.querySelector('.site-header')?.classList.contains('is-wide'),
+  }))()`);
+  console.log("Mobile /penciled/:", JSON.stringify(mobileApp));
+  if (mobileApp.overflow) failures.push("Mobile /penciled/ has horizontal overflow");
+  await snap("mobile-penciled.png", 390, 844);
+
   await goto(`${baseUrl}/`, 390, 844);
   const mobile = await evalJs(`(() => ({
     overflow: document.documentElement.scrollWidth > window.innerWidth,

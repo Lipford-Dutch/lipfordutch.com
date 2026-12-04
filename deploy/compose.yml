@@ -1,6 +1,7 @@
 # Deployment of lipfordutch.com on ubuntu (/srv/lipfordutch).
-# Static files are mounted read-only into nginx; cloudflared shares web's
-# network namespace so the Cloudflare Tunnel reaches nginx on localhost:80.
+# Static files are mounted read-only into nginx; compiled MkDocs sites for the
+# six apps are mounted read-only from each app's docs volume; cloudflared shares
+# web's network namespace so the Cloudflare Tunnel reaches nginx on localhost:80.
 name: lipfordutch
 
 services:
@@ -12,6 +13,12 @@ services:
     volumes:
       - ./site:/usr/share/nginx/html:ro
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - techat_docs-html:/srv/docs/techat:ro
+      - datum_docs-html:/srv/docs/datum:ro
+      - cairn-docs-html:/srv/docs/cairn:ro
+      - onq_docs-html:/srv/docs/onq:ro
+      - rapport_docs-html:/srv/docs/rapport:ro
+      - penciled_docs-html:/srv/docs/penciled:ro
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/healthz | grep -q ok"]
       interval: 30s
@@ -32,3 +39,28 @@ services:
       web:
         condition: service_healthy
         restart: true
+
+  cairn-docs-build:
+    image: python:3.13-slim
+    restart: unless-stopped
+    command: /bin/sh /deploy/cairn-docs-build.sh
+    volumes:
+      - ./cairn-docs-build.sh:/deploy/cairn-docs-build.sh:ro
+      - /srv/cairn:/src:ro
+      - cairn-docs-venv:/venv
+      - cairn-docs-html:/html
+    mem_limit: 512m
+
+volumes:
+  techat_docs-html:
+    external: true
+  datum_docs-html:
+    external: true
+  onq_docs-html:
+    external: true
+  rapport_docs-html:
+    external: true
+  penciled_docs-html:
+    external: true
+  cairn-docs-venv:
+  cairn-docs-html:

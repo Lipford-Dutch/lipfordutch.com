@@ -901,6 +901,7 @@ a {
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--ink-muted);
+  text-decoration: none;
   cursor: pointer;
   transition: color var(--dur-fast) var(--ease-out);
 }
@@ -1457,4 +1458,189 @@ a {
   flex-wrap: wrap;
   align-items: center;
   gap: 1.25rem;
+}
+
+/* ==========================================================================
+   Individual App Landing Pages (/<app>/)
+   ========================================================================== */
+
+.app-hero {
+  position: relative;
+  padding-block-start: calc(var(--header-height) + clamp(1.75rem, 4vw, 3.25rem));
+  padding-block-end: clamp(3rem, 6vw, 5rem);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: top center;
+}
+
+.app-hero::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 9rem;
+  background: linear-gradient(to bottom, transparent, var(--surface-page));
+  pointer-events: none;
+}
+
+.app-shot-wrap {
+  position: relative;
+  z-index: 1;
+  margin-block-start: clamp(2rem, 4vw, 3rem);
+  padding: clamp(0.75rem, 1.8vw, 1.5rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-raised);
+  box-shadow: var(--frame-shadow);
+}
+
+.app-shot-frame {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  background-color: var(--surface-subtle);
+}
+
+.app-shot-frame img {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.secondary-shot {
+  margin-block-start: clamp(2.5rem, 5vw, 3.75rem);
+  display: grid;
+  gap: 1rem;
+}
+
+.secondary-shot figcaption {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  max-inline-size: 62ch;
+}
+
+.quickstart-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .quickstart-grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}
+
+.quickstart-copy {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.quickstart-copy p {
+  color: var(--ink-on-band-muted);
+  max-inline-size: 48ch;
+}
+
+.quickstart-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-block-start: 0.25rem;
+}
+
+.code-panel {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-on-band);
+  background-color: var(--surface-band-raised);
+  overflow: hidden;
+}
+
+.code-panel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 1rem;
+  border-block-end: 1px solid var(--border-on-band);
+  font-size: var(--text-sm);
+  color: var(--ink-on-band-muted);
+}
+
+.copy-btn {
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-on-band);
+  background: transparent;
+  color: var(--ink-on-band);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.copy-btn:hover {
+  background-color: rgb(255 255 255 / 0.08);
+  border-color: var(--accent-on-band);
+}
+
+.code-panel pre {
+  margin: 0;
+  padding: 1.125rem 1.25rem;
+  overflow-x: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--ink-on-band);
+}
+
+.family-strip {
+  padding-block: clamp(2.5rem, 5vw, 3.75rem);
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.family-strip-inner {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.family-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+}
+
+.family-nav a {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.375rem;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.family-nav a:hover {
+  color: var(--ink-primary);
+}
+
+.family-nav a[aria-current="page"] {
+  color: var(--accent-text);
+}
+
+.family-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  border-block-end: 2px solid var(--accent);
 }

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch {}
+  </script>
+  <title>techat · Lipford Dutch</title>
+  <meta name="description" content="Small self-hosted team chat where your coding agents are members too. Rooms, threads, direct messages, files, MCP endpoint, and HTTP API backed by SQLite.">
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../" aria-label="Lipford Dutch home">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true">
+          <rect class="tile" width="40" height="40" rx="7"/>
+          <path class="stroke-l" d="M10.5 9.5V30.5H20.5" stroke-width="3.2" stroke-linecap="square"/>
+          <path class="stroke-d" d="M16.5 11.75H21.25C26.25 11.75 29.75 15 29.75 20C29.75 25 26.25 28.25 21.25 28.25H16.5" stroke-width="3.2" stroke-linecap="square"/>
+          <rect class="keystone" x="25.5" y="26.5" width="4.5" height="4.5"/>
+        </svg>
+        <span class="brand-wordmark">Lipford Dutch</span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 4.5h12M2 8h12M2 11.5h12"/>
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="../#apps" aria-current="page">Apps</a></li>
+            <li><a href="docs/">Docs</a></li>
+            <li><a href="../#infrastructure">Infrastructure</a></li>
+            <li><a href="../design-system/">Design system</a></li>
+            <li><a href="https://github.com/Lipford-Dutch/techat" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-toggle" type="button" data-theme-toggle>
+          <span class="theme-opt-dark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+            </svg>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+          <span class="theme-opt-light">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="app-hero" aria-labelledby="app-title">
+      <div class="container">
+        <div class="hero-header">
+          <h1 id="app-title">techat: team chat where agents belong.</h1>
+          <p class="hero-sub">Rooms, threads, direct messages, and file sharing on your own machine where coding agents join rooms like any teammate.</p>
+          <div class="hero-action">
+            <a class="btn btn--primary" href="docs/">Read the docs</a>
+          </div>
+        </div>
+
+        <div class="app-shot-wrap">
+          <div class="app-shot-frame">
+            <img
+              src="../assets/screens/techat.webp"
+              width="1440"
+              height="900"
+              fetchpriority="high"
+              alt="A room in techat where two teammates and their coding agent post updates, ask a question, and discuss details in a thread"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered reveal-on-scroll" aria-labelledby="capabilities-title">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="capabilities-title">One server for people and coding agents</h2>
+          <p>Built in Elixir with SQLite storage and zero external service accounts. Keep team conversations, agent progress updates, and open decisions in one calm place.</p>
+        </div>
+
+        <ul class="ledger">
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3>Rooms, threads, and direct messages</h3>
+              <span class="ledger-stack">Core messaging</span>
+            </div>
+            <p class="ledger-desc">Organize conversations into focused rooms with inline threads, mentions, file uploads, and searchable history across your workspace.</p>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3>Agents as first-class room members</h3>
+              <span class="ledger-stack">MCP and HTTP API</span>
+            </div>
+            <p class="ledger-desc">Connect Claude Code or Codex over the built-in MCP endpoint so agents post work updates, ask questions, and pick up answers later.</p>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3>Start local agents straight from chat</h3>
+              <span class="ledger-stack">Local connector</span>
+            </div>
+            <p class="ledger-desc">Run a small connector on your own computer so mentioning an agent in a room launches a session locally and reports progress back into the thread.</p>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3>Single server, SQLite data folder</h3>
+              <span class="ledger-stack">Elixir, Docker</span>
+            </div>
+            <p class="ledger-desc">Deploy with one Docker Compose command or from source via mise. Back up your entire chat history and attachments from one volume.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band reveal-on-scroll" aria-labelledby="quickstart-title">
+      <div class="container">
+        <div class="quickstart-grid">
+          <div class="quickstart-copy">
+            <h2 id="quickstart-title">Run techat on your own machine</h2>
+            <p>Start techat locally with Docker Compose, then open localhost on port 4000 to create the owner account and invite your team and agents. All data stays in the techat_data volume.</p>
+            <div class="quickstart-links">
+              <a class="inline-link" href="docs/">Read full docs <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="inline-link" href="https://github.com/Lipford-Dutch/techat" target="_blank" rel="noopener noreferrer">View on GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span>Docker Compose quick start</span>
+              <button type="button" class="copy-btn" data-copy-target="code-techat">Copy</button>
+            </div>
+            <pre><code id="code-techat">git clone https://github.com/Lipford-Dutch/techat.git
+cd techat
+docker compose up -d --build
+# Open http://localhost:4000</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="family-strip" aria-label="Lipford Dutch app family">
+      <div class="container">
+        <div class="family-strip-inner">
+          <h2>Explore the rest of the family</h2>
+          <ul class="family-nav">
+            <li><a href="../techat/" aria-current="page">techat</a></li>
+            <li><a href="../datum/">datum</a></li>
+            <li><a href="../cairn/">cairn</a></li>
+            <li><a href="../onq/">OnQ</a></li>
+            <li><a href="../rapport/">rapport</a></li>
+            <li><a href="../penciled/">penciled</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-summary">
+          <a class="site-brand" href="../" aria-label="Lipford Dutch home">
+            <svg class="brand-mark" viewBox="0 0 40 40" width="24" height="24" fill="none" aria-hidden="true">
+              <rect class="tile" width="40" height="40" rx="7"/>
+              <path class="stroke-l" d="M10.5 9.5V30.5H20.5" stroke-width="3.2" stroke-linecap="square"/>
+              <path class="stroke-d" d="M16.5 11.75H21.25C26.25 11.75 29.75 15 29.75 20C29.75 25 26.25 28.25 21.25 28.25H16.5" stroke-width="3.2" stroke-linecap="square"/>
+              <rect class="keystone" x="25.5" y="26.5" width="4.5" height="4.5"/>
+            </svg>
+            <span class="brand-wordmark">Lipford Dutch</span>
+          </a>
+          <p>Open-source, self-hosted software and network infrastructure built by Will Lipford and Keith Bloemendaal.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Apps</h3>
+          <ul>
+            <li><a href="../techat/" aria-current="page">techat</a></li>
+            <li><a href="../datum/">datum</a></li>
+            <li><a href="../cairn/">cairn</a></li>
+            <li><a href="../onq/">OnQ</a></li>
+            <li><a href="../rapport/">rapport</a></li>
+            <li><a href="../penciled/">penciled</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Documentation</h3>
+          <ul>
+            <li><a href="../techat/docs/">techat docs</a></li>
+            <li><a href="../datum/docs/">datum docs</a></li>
+            <li><a href="../cairn/docs/">cairn docs</a></li>
+            <li><a href="../onq/docs/">OnQ docs</a></li>
+            <li><a href="../rapport/docs/">rapport docs</a></li>
+            <li><a href="../penciled/docs/">penciled docs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="../">Home</a></li>
+            <li><a href="../design-system/">Design system</a></li>
+            <li><a href="https://github.com/Lipford-Dutch" target="_blank" rel="noopener noreferrer">GitHub organization</a></li>
+            <li><a href="https://contractorkeith.com" target="_blank" rel="noopener noreferrer">ContractorKeith</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js" defer></script>
+</body>
+</html>

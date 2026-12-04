@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch {}
+  </script>
+  <title>OnQ · Lipford Dutch</title>
+  <meta name="description" content="Self-hosted workflow automation in one Go binary: when this happens, do that. Plain YAML workflows with schedules, webhooks, polls, HTTP, shell, and MCP steps.">
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../" aria-label="Lipford Dutch home">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true">
+          <rect class="tile" width="40" height="40" rx="7"/>
+          <path class="stroke-l" d="M10.5 9.5V30.5H20.5" stroke-width="3.2" stroke-linecap="square"/>
+          <path class="stroke-d" d="M16.5 11.75H21.25C26.25 11.75 29.75 15 29.75 20C29.75 25 26.25 28.25 21.25 28.25H16.5" stroke-width="3.2" stroke-linecap="square"/>
+          <rect class="keystone" x="25.5" y="26.5" width="4.5" height="4.5"/>
+        </svg>
+        <span class="brand-wordmark">Lipford Dutch</span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 4.5h12M2 8h12M2 11.5h12"/>
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="../#apps" aria-current="page">Apps</a></li>
+            <li><a href="docs/">Docs</a></li>
+            <li><a href="../#infrastructure">Infrastructure</a></li>
+            <li><a href="../design-system/">Design system</a></li>
+            <li><a href="https://github.com/Lipford-Dutch/onq" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-toggle" type="button" data-theme-toggle>
+          <span class="theme-opt-dark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+            </svg>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+          <span class="theme-opt-light">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="app-hero" aria-labelledby="app-title">
+      <div class="container">
+        <div class="hero-header">
+          <h1 id="app-title">OnQ: plain-file workflows in one binary.</h1>
+          <p class="hero-sub">When this happens, do that. Readable YAML workflows with triggers, HTTP, shell, and MCP steps, run logs, retries, and secrets.</p>
+          <div class="hero-action">
+            <a class="btn btn--primary" href="docs/">Read the docs</a>
+          </div>
+        </div>
+
+        <div class="app-shot-wrap">
+          <div class="app-shot-frame">
+            <img
+              src="../assets/screens/onq.webp"
+              width="1280"
+              height="900"
+              fetchpriority="high"
+              alt="The run page in OnQ showing what triggered a workflow, each step's status and retry attempts, and a Re-run control"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered reveal-on-scroll" aria-labelledby="capabilities-title">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="capabilities-title">Automation legible enough for a person or an agent to write</h2>
+          <p>OnQ needs no external database server, no cloud account, and no model required to run. Edit workflows directly on disk or in the built-in web UI.</p>
+        </div>
+
+        <ul class="ledger">
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3>Schedules, webhooks, and HTTP polls</h3>
+              <span class="ledger-stack">Three clean triggers</span>
+            </div>
+            <p class="ledger-desc">Fire workflows on a cron schedule, an authenticated webhook endpoint, or an HTTP poll that triggers once for each new item.</p>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3>HTTP, shell, MCP, and model steps</h3>
+              <span class="ledger-stack">Composable steps</span>
+            </div>
+            <p class="ledger-desc">Pass values cleanly between HTTP requests, shell commands, MCP server tools, or optional agent prompts with simple conditional guards.</p>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3>Complete run history and retries</h3>
+              <span class="ledger-stack">Inspect and re-run</span>
+            </div>
+            <p class="ledger-desc">Every run records step inputs, outputs, and durations. Failed steps retry according to policy and can be re-run from the CLI or web UI.</p>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3>Named secrets redacted everywhere</h3>
+              <span class="ledger-stack">Single Go binary</span>
+            </div>
+            <p class="ledger-desc">Store API keys and tokens by name with automatic redaction across logs, run views, and error outputs. Ships as one standalone Go binary.</p>
+          </li>
+        </ul>
+
+        <figure class="secondary-shot">
+          <div class="app-shot-wrap" style="margin-block-start: 0;">
+            <div class="app-shot-frame">
+              <img
+                src="../assets/screens/onq-dark.webp"
+                width="1280"
+                height="900"
+                loading="lazy"
+                alt="OnQ run inspector in dark mode displaying step execution details and re-run action"
+              >
+            </div>
+          </div>
+          <figcaption>OnQ's built-in web UI in dark mode, inspecting trigger payloads, per-step logs, retry attempts, and one-click re-runs.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band reveal-on-scroll" aria-labelledby="quickstart-title">
+      <div class="container">
+        <div class="quickstart-grid">
+          <div class="quickstart-copy">
+            <h2 id="quickstart-title">Run OnQ on your own machine</h2>
+            <p>Install the single Go binary (or grab a release archive), initialize a local data folder, run the sample workflow, and start the web UI and webhook server on localhost port 8377.</p>
+            <div class="quickstart-links">
+              <a class="inline-link" href="docs/">Read full docs <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="inline-link" href="https://github.com/Lipford-Dutch/onq" target="_blank" rel="noopener noreferrer">View on GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span>Install and run your first workflow</span>
+              <button type="button" class="copy-btn" data-copy-target="code-onq">Copy</button>
+            </div>
+            <pre><code id="code-onq">go install github.com/Lipford-Dutch/onq/cmd/onq@latest
+export ONQ_DATA="$HOME/onq-data"
+onq init "$ONQ_DATA"
+onq run hello
+onq serve
+# Open http://localhost:8377</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="family-strip" aria-label="Lipford Dutch app family">
+      <div class="container">
+        <div class="family-strip-inner">
+          <h2>Explore the rest of the family</h2>
+          <ul class="family-nav">
+            <li><a href="../techat/">techat</a></li>
+            <li><a href="../datum/">datum</a></li>
+            <li><a href="../cairn/">cairn</a></li>
+            <li><a href="../onq/" aria-current="page">OnQ</a></li>
+            <li><a href="../rapport/">rapport</a></li>
+            <li><a href="../penciled/">penciled</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-summary">
+          <a class="site-brand" href="../" aria-label="Lipford Dutch home">
+            <svg class="brand-mark" viewBox="0 0 40 40" width="24" height="24" fill="none" aria-hidden="true">
+              <rect class="tile" width="40" height="40" rx="7"/>
+              <path class="stroke-l" d="M10.5 9.5V30.5H20.5" stroke-width="3.2" stroke-linecap="square"/>
+              <path class="stroke-d" d="M16.5 11.75H21.25C26.25 11.75 29.75 15 29.75 20C29.75 25 26.25 28.25 21.25 28.25H16.5" stroke-width="3.2" stroke-linecap="square"/>
+              <rect class="keystone" x="25.5" y="26.5" width="4.5" height="4.5"/>
+            </svg>
+            <span class="brand-wordmark">Lipford Dutch</span>
+          </a>
+          <p>Open-source, self-hosted software and network infrastructure built by Will Lipford and Keith Bloemendaal.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Apps</h3>
+          <ul>
+            <li><a href="../techat/">techat</a></li>
+            <li><a href="../datum/">datum</a></li>
+            <li><a href="../cairn/">cairn</a></li>
+            <li><a href="../onq/" aria-current="page">OnQ</a></li>
+            <li><a href="../rapport/">rapport</a></li>
+            <li><a href="../penciled/">penciled</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Documentation</h3>
+          <ul>
+            <li><a href="../techat/docs/">techat docs</a></li>
+            <li><a href="../datum/docs/">datum docs</a></li>
+            <li><a href="../cairn/docs/">cairn docs</a></li>
+            <li><a href="../onq/docs/">OnQ docs</a></li>
+            <li><a href="../rapport/docs/">rapport docs</a></li>
+            <li><a href="../penciled/docs/">penciled docs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="../">Home</a></li>
+            <li><a href="../design-system/">Design system</a></li>
+            <li><a href="https://github.com/Lipford-Dutch" target="_blank" rel="noopener noreferrer">GitHub organization</a></li>
+            <li><a href="https://contractorkeith.com" target="_blank" rel="noopener noreferrer">ContractorKeith</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -285,4 +285,23 @@
     window.addEventListener("scroll", updateScrolled, { passive: true });
     updateScrolled();
   }
+
+  // 6. Copy-to-clipboard for quick-start code panels
+  document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const targetId = btn.getAttribute("data-copy-target");
+      const codeEl = targetId ? document.getElementById(targetId) : null;
+      if (!codeEl || !navigator.clipboard) return;
+      try {
+        await navigator.clipboard.writeText(codeEl.textContent || "");
+        const prev = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => {
+          btn.textContent = prev;
+        }, 1600);
+      } catch {
+        // Ignore if clipboard is unavailable
+      }
+    });
+  });
 })();

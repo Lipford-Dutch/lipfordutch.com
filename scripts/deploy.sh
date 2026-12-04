@@ -15,6 +15,12 @@ ssh -o ConnectTimeout=8 "$HOST" "mkdir -p '${DEST}/site'"
 tar -C "$REPO_ROOT" -cf - \
   index.html \
   design-system \
+  techat \
+  datum \
+  cairn \
+  onq \
+  rapport \
+  penciled \
   css \
   js \
   assets \
@@ -23,7 +29,8 @@ tar -C "$REPO_ROOT" -cf - \
 scp -q -o ConnectTimeout=8 \
   "${REPO_ROOT}/deploy/compose.yml" \
   "${REPO_ROOT}/deploy/nginx.conf" \
+  "${REPO_ROOT}/deploy/cairn-docs-build.sh" \
   "${HOST}:${DEST}/"
 
 echo "Starting containers on ${HOST}..."
-ssh -o ConnectTimeout=8 "$HOST" "cd '${DEST}' && docker compose up -d && docker compose exec -T web nginx -s reload >/dev/null 2>&1 || true && docker compose ps"
+ssh -o ConnectTimeout=8 "$HOST" "cd '${DEST}' && chmod +x cairn-docs-build.sh && docker compose up -d && docker compose exec -T web nginx -s reload >/dev/null 2>&1 || true && docker compose ps"
