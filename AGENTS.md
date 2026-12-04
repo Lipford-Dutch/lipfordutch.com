@@ -11,6 +11,15 @@ Public home page and design system for `lipfordutch.com`, built as zero-build mo
 - `js/site.js`: Progressive enhancement for navbar layout measurement, color-scheme overrides, accessible tabs, and feature-detected fallbacks.
 - `assets/brand/`: Geometric LD monogram SVGs and favicon.
 - `assets/screens/`: Optimized WebP screenshots captured from the six app repositories.
+- `deploy/compose.yml`, `deploy/nginx.conf`, `scripts/deploy.sh`: Docker + `cloudflared` deployment to `ubuntu:/srv/lipfordutch` (`lipfordutch-hpu` tunnel).
+
+## Deploy
+
+```sh
+./scripts/deploy.sh
+```
+
+Syncs the static site and Nginx/Compose config to `ubuntu:/srv/lipfordutch` over Tailscale SSH. Tunnel credentials live only in `/srv/lipfordutch/.env` on `ubuntu`.
 
 ## Local Preview
 

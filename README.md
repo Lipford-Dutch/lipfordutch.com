@@ -19,4 +19,8 @@ Open `http://127.0.0.1:8080/` and `http://127.0.0.1:8080/design-system/`.
 
 ## Deployment
 
-Deploy the repository root directly to Cloudflare Pages or GitHub Pages with no build command and output directory `.`.
+Served from `ubuntu:/srv/lipfordutch` behind the `lipfordutch-hpu` Cloudflare Tunnel (`nginx:1.29-alpine` + `cloudflare/cloudflared:2026.11.2`). Push updates over Tailscale SSH with:
+
+```sh
+./scripts/deploy.sh
+```
