@@ -295,13 +295,6 @@
     if (labelEl) {
       labelEl.textContent = osMeta[detectedOS].label;
     }
-
-    const noteEl = btn.closest(".hero-action")?.querySelector("[data-os-note]");
-    if (noteEl) {
-      const version = btn.getAttribute("data-version");
-      const prefix = version ? `${version} · ` : "";
-      noteEl.innerHTML = `${prefix}${osMeta[detectedOS].detail} &middot; <a href="#download">All platforms</a>`;
-    }
   });
 
   if (detectedOS) {
