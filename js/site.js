@@ -256,4 +256,62 @@
       }
     });
   });
+
+  // 7. OS-aware hero desktop download CTA & platform card highlight
+  const detectDesktopOS = () => {
+    const ua = navigator.userAgent || "";
+    const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    const combined = `${plat} ${ua}`;
+    if (/iPhone|iPad|iPod|Android/i.test(combined)) return null;
+    if (/Mac|Darwin/i.test(combined)) return "mac";
+    if (/Win/i.test(combined)) return "win";
+    if (/Linux|X11/i.test(combined)) return "linux";
+    return null;
+  };
+
+  const detectedOS = detectDesktopOS();
+  const osMeta = {
+    mac: {
+      label: "Download for macOS",
+      detail: "Signed & notarized Apple Silicon (.dmg)",
+    },
+    win: {
+      label: "Download for Windows",
+      detail: "Signed x64 installer (.exe)",
+    },
+    linux: {
+      label: "Download for Linux",
+      detail: "x86_64 AppImage (.deb also available)",
+    },
+  };
+
+  document.querySelectorAll("[data-os-download]").forEach((btn) => {
+    if (!detectedOS || !osMeta[detectedOS]) return;
+    const url = btn.getAttribute(`data-${detectedOS}`);
+    if (!url) return;
+
+    btn.setAttribute("href", url);
+    const labelEl = btn.querySelector("[data-os-label]");
+    if (labelEl) {
+      labelEl.textContent = osMeta[detectedOS].label;
+    }
+
+    const noteEl = btn.closest(".hero-action")?.querySelector("[data-os-note]");
+    if (noteEl) {
+      const version = btn.getAttribute("data-version");
+      const prefix = version ? `${version} · ` : "";
+      noteEl.innerHTML = `${prefix}${osMeta[detectedOS].detail} &middot; <a href="#download">All platforms</a>`;
+    }
+  });
+
+  if (detectedOS) {
+    document.querySelectorAll(`[data-platform-card="${detectedOS}"]`).forEach((card) => {
+      card.classList.add("is-detected");
+      const primaryBtn = card.querySelector(".download-card-actions .btn");
+      if (primaryBtn) {
+        primaryBtn.classList.remove("btn--secondary");
+        primaryBtn.classList.add("btn--primary");
+      }
+    });
+  }
 })();

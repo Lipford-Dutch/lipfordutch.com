@@ -700,6 +700,24 @@ a {
 
 .hero-action {
   margin-block-start: 0.25rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.625rem;
+}
+
+.hero-action-note {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.hero-action-note a {
+  color: var(--accent-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.hero-action-note a:hover {
+  text-decoration: underline;
 }
 
 /* ==========================================================================
@@ -1925,4 +1943,118 @@ a {
   inset-inline: 0;
   inset-block-end: 0;
   border-block-end: 2px solid var(--accent);
+}
+
+/* ==========================================================================
+   Desktop App Downloads Grid (#download on /<app>/ pages)
+   ========================================================================== */
+
+.download-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 52rem) {
+  .download-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.download-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-raised);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.download-card.is-detected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.download-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.download-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.download-card-title svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  color: var(--ink-primary);
+  flex-shrink: 0;
+}
+
+.download-card-title h3 {
+  font-size: 1.125rem;
+}
+
+.download-badge {
+  display: none;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.download-card.is-detected .download-badge {
+  display: inline-block;
+}
+
+.download-card-meta {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.download-card-actions {
+  margin-block-start: auto;
+  padding-block-start: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.download-card-actions .btn {
+  inline-size: 100%;
+  justify-content: center;
+}
+
+.download-alt-link {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.download-alt-link:hover {
+  text-decoration: underline;
+}
+
+.download-footnote {
+  margin-block-start: 1.5rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
 }
