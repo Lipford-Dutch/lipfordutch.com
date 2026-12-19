@@ -123,6 +123,7 @@
         <div class="section-intro">
           <h2 id="capabilities-title">Readable workflows on disk or in the browser</h2>
           <p>OnQ needs no external database server, no cloud account, and no model required to run. Edit workflows directly on disk or in the built-in web UI.</p>
+          <p>Desktop builds from the main branch let you switch between a workspace on your computer and a remote server you host, all in the same app.</p>
         </div>
 
         <ul class="ledger">
@@ -136,18 +137,18 @@
 
           <li class="ledger-item">
             <div class="ledger-head">
-              <h3>HTTP, shell, MCP, and model steps</h3>
-              <span class="ledger-stack">Composable steps</span>
+              <h3>Preview step expressions</h3>
+              <span class="ledger-stack">Dry run</span>
             </div>
-            <p class="ledger-desc">Pass values cleanly between HTTP requests, shell commands, MCP server tools, or optional agent prompts with simple conditional guards.</p>
+            <p class="ledger-desc">Pass values between HTTP requests, shell commands, MCP tools, and optional model steps. Preview expressions in a dry run before executing the workflow.</p>
           </li>
 
           <li class="ledger-item">
             <div class="ledger-head">
-              <h3>Complete run history and retries</h3>
-              <span class="ledger-stack">Inspect and re-run</span>
+              <h3>Resume a failed run</h3>
+              <span class="ledger-stack">Run history</span>
             </div>
-            <p class="ledger-desc">Every run records step inputs, outputs, and durations. Failed steps retry according to policy and can be re-run from the CLI or web UI.</p>
+            <p class="ledger-desc">Use indexed search to find a run and inspect its workflow YAML snapshot. Edit the trigger payload and re-run from the failed step, reusing earlier results.</p>
           </li>
 
           <li class="ledger-item">
@@ -156,6 +157,22 @@
               <span class="ledger-stack">Single Go binary</span>
             </div>
             <p class="ledger-desc">Store API keys and tokens by name with automatic redaction across logs, run views, and error outputs. Ships as one standalone Go binary.</p>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3>Monitor runs and limit network access</h3>
+              <span class="ledger-stack">Operations</span>
+            </div>
+            <p class="ledger-desc">Send signed start, success, and failure events with Standard Webhooks. Configure outbound network rules to guard against SSRF and monitor the server at <code>/healthz</code> and <code>/metrics</code>.</p>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3>Adapt a working example</h3>
+              <span class="ledger-stack">Migration</span>
+            </div>
+            <p class="ledger-desc">Start with one of five suite recipes validated in CI, or follow the Pipedream migration guide to translate an existing workflow into YAML.</p>
           </li>
         </ul>
 
