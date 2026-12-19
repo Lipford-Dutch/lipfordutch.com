@@ -123,6 +123,7 @@
         <div class="section-intro">
           <h2 id="capabilities-title">Built for plumbers, electricians, cleaners, HVAC, and consultants</h2>
           <p>Skip monthly scheduling subscriptions and keep control of your calendar. One Go program and one folder of files on your own server.</p>
+          <p>Desktop builds from the main branch let you switch between a workspace on your computer and a remote server you host, all in the same app.</p>
         </div>
 
         <ul class="ledger">
@@ -152,10 +153,26 @@
 
           <li class="ledger-item">
             <div class="ledger-head">
-              <h3>Calendar feeds and your own mailbox</h3>
-              <span class="ledger-stack">Google, ICS, SMTP</span>
+              <h3>Keep calendars in sync</h3>
+              <span class="ledger-stack">Two-way sync</span>
             </div>
-            <p class="ledger-desc">Read busy time from Google Calendar or ICS feeds (iCloud, HEY, Outlook, Fastmail) and send confirmations and invites from your own email.</p>
+            <p class="ledger-desc">Read busy times and write bookings with Google Calendar or Apple Calendar via CalDAV. You can also read busy times from ICS feeds.</p>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3>Take bookings over the phone</h3>
+              <span class="ledger-stack">Scheduling</span>
+            </div>
+            <p class="ledger-desc">Enter a booking while the customer is on the line. Override your usual hours for a specific date, add intake questions by event type, and send automatic email reminders.</p>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3>Connect your booking tools</h3>
+              <span class="ledger-stack">API and MCP</span>
+            </div>
+            <p class="ledger-desc">Issue scoped API tokens, connect MCP clients over Streamable HTTP or stdio, and send signed booking and calendar events with Standard Webhooks.</p>
           </li>
         </ul>
 
@@ -240,7 +257,7 @@
         <div class="quickstart-grid">
           <div class="quickstart-copy">
             <h2 id="quickstart-title">Run penciled on your own machine</h2>
-            <p>Extract a single release binary (or run docker compose up -d), open /admin on localhost port 8080 to choose your password and business details, and share your booking page.</p>
+            <p>Extract a single release binary (or run docker compose up -d), open /admin on localhost port 3003, enter the setup code from the server log, and share your booking page.</p>
             <div class="quickstart-links">
               <a class="inline-link" href="docs/">Read full docs <span class="arrow" aria-hidden="true">&rarr;</span></a>
               <a class="inline-link" href="https://github.com/Lipford-Dutch/penciled" target="_blank" rel="noopener noreferrer">View on GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -259,7 +276,7 @@ tar -xzf penciled_&lt;version&gt;_&lt;os&gt;_&lt;arch&gt;.tar.gz
 # Or with Docker:
 git clone https://github.com/Lipford-Dutch/penciled.git
 cd penciled && docker compose up -d
-# Setup at http://127.0.0.1:8080/admin</code></pre>
+# Setup at http://127.0.0.1:3003/admin</code></pre>
           </div>
         </div>
       </div>
