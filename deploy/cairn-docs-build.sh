@@ -7,10 +7,11 @@ export NO_MKDOCS_2_WARNING=1
 built=""
 while :; do
   if [ -f /src/mkdocs.yml ] && [ -d /src/docs ]; then
-    sig=$( (cat /src/mkdocs.yml /src/requirements-docs.txt 2>/dev/null; find /src/docs -type f -printf '%p:%T@:%s\n' 2>/dev/null | sort) | sha256sum | cut -d' ' -f1 )
+    sig=$( (cat /src/mkdocs.yml /src/requirements-docs.txt /src/CHANGELOG.md 2>/dev/null; find /src/docs -type f -printf '%p:%T@:%s\n' 2>/dev/null | sort) | sha256sum | cut -d' ' -f1 )
     if [ "$sig" != "$built" ]; then
       rm -rf /tmp/work /tmp/site && mkdir -p /tmp/work \
         && cp -r /src/mkdocs.yml /src/docs /src/requirements-docs.txt /src/LICENSE /tmp/work/ \
+        && { [ ! -f /src/CHANGELOG.md ] || cp /src/CHANGELOG.md /tmp/work/; } \
         && /venv/bin/pip install -q -r /tmp/work/requirements-docs.txt \
         && (cd /tmp/work && /venv/bin/mkdocs build -q -d /tmp/site) \
         && rm -rf /html/docs.old \
