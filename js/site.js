@@ -257,7 +257,7 @@
     });
   });
 
-  // 7. OS-aware hero desktop download CTA & platform card highlight
+  // 7. Highlight the visitor’s desktop platform
   const detectDesktopOS = () => {
     const ua = navigator.userAgent || "";
     const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
@@ -270,32 +270,6 @@
   };
 
   const detectedOS = detectDesktopOS();
-  const osMeta = {
-    mac: {
-      label: "Download for macOS",
-      detail: "Signed & notarized Apple Silicon (.dmg)",
-    },
-    win: {
-      label: "Download for Windows",
-      detail: "Signed x64 installer (.exe)",
-    },
-    linux: {
-      label: "Download for Linux",
-      detail: "x86_64 AppImage (.deb also available)",
-    },
-  };
-
-  document.querySelectorAll("[data-os-download]").forEach((btn) => {
-    if (!detectedOS || !osMeta[detectedOS]) return;
-    const url = btn.getAttribute(`data-${detectedOS}`);
-    if (!url) return;
-
-    btn.setAttribute("href", url);
-    const labelEl = btn.querySelector("[data-os-label]");
-    if (labelEl) {
-      labelEl.textContent = osMeta[detectedOS].label;
-    }
-  });
 
   if (detectedOS) {
     document.querySelectorAll(`[data-platform-card="${detectedOS}"]`).forEach((card) => {
