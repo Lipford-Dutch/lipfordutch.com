@@ -1,6 +1,7 @@
 #!/bin/sh
 # Rebuilds Cairn's MkDocs site whenever /src/docs or /src/mkdocs.yml changes.
 # /src is /srv/cairn mounted read-only; output lands in /html/docs.
+# A server address in the docs is always shown as cairn.example.com.
 set -u
 export NO_MKDOCS_2_WARNING=1
 [ -x /venv/bin/python ] || python -m venv /venv
@@ -12,6 +13,7 @@ while :; do
       rm -rf /tmp/work /tmp/site && mkdir -p /tmp/work \
         && cp -r /src/mkdocs.yml /src/docs /src/requirements-docs.txt /src/LICENSE /tmp/work/ \
         && { [ ! -f /src/CHANGELOG.md ] || cp /src/CHANGELOG.md /tmp/work/; } \
+        && find /tmp/work -name '*.md' -exec sed -i 's/cairn\.[a-z]*\.com/cairn.example.com/g; s/[A-Z][a-z]* Team — cairn/Example Team — cairn/g' {} + \
         && /venv/bin/pip install -q -r /tmp/work/requirements-docs.txt \
         && (cd /tmp/work && /venv/bin/mkdocs build -q -d /tmp/site) \
         && rm -rf /html/docs.old \
